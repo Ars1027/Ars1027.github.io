@@ -70,17 +70,20 @@
         <div id="name"><img src="talk/bubble.svg" alt="">Ars1027<small></small></div>
         <button id="line" autofocus></button>
         <div id="toolbar">
-          <button id="back"></button>
-          <button id="history"></button>
-          <button id="lang"></button>
+          <button id="back">‹ Back</button>
+          <button id="history">☰ Log</button>
           <div class="spacer"></div>
           <button id="sky" hidden>???</button>
-          <button id="skip">▼</button>
+          <button id="skip" aria-label="Show full line">▼</button>
         </div>
       </div>
     </section>
+    <button id="afterglow" hidden aria-label="Have a wonderful everyday. Return to homepage">
+      <span aria-hidden="true"></span>
+      <em>Have a wonderful everyday.</em>
+    </button>
     <dialog id="log" aria-labelledby="log-title">
-      <header><strong id="log-title"></strong><button>×</button></header>
+      <header><strong id="log-title">Log</strong><button aria-label="Close log">×</button></header>
       <article></article>
     </dialog>
   </dialog>

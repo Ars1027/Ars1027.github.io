@@ -81,3 +81,46 @@
   #line{line-height:1.35;height:6.75em}
 }
 @media(prefers-reduced-motion:reduce){#talk *,#talk:before{transition:none!important;animation:none!important}}
+
+/* Seven questions end in the same sky, with a clean return to the canvas. */
+.talking.returning #world{opacity:1;transition:none}
+#scene[inert]{opacity:0;transition:opacity .7s ease-in}
+#afterglow{
+  position:fixed;inset:0;z-index:5;width:100%;height:100%;overflow:hidden;
+  color:white;background:white;animation:daybreak .65s ease-in both
+}
+#talk #afterglow:focus{outline:none;box-shadow:none}
+/* The cloud layer drifts under a fixed screen. Its brightness controls the ink radius. */
+#afterglow span{
+  position:absolute;inset:0;filter:grayscale(1) contrast(50);
+  background:linear-gradient(#313131,#424242 45%,#848484 79%,#dedede);
+}
+#afterglow span:before,#afterglow span:after{content:"";position:absolute;inset:0}
+#afterglow span:before{
+  background:url(clouds.webp) center bottom / 100% 100% no-repeat;
+  left:-5%;right:-5%;animation:clouds 10s linear both
+}
+#afterglow span:after{
+  --pitch:8px;
+  background:radial-gradient(circle,#000,#383838 34%,#a0a0a0 65%,white) 0 0 / var(--pitch) var(--pitch);
+  opacity:.5;animation:print-sky 1.8s .55s ease-in-out both
+}
+#afterglow em{
+  display:block;position:absolute;left:50%;width:max-content;top:43%;transform:translate(-50%,-50%);padding:.1em;
+  font:bold clamp(20px,3.1vw,64px)/1.4 Dot,monospace;
+  letter-spacing:.03em;paint-order:stroke fill;-webkit-text-stroke:.27em black;
+  text-shadow:.08em .09em black;
+  animation:blessing 1.7s 2.65s steps(26,end) both
+}
+@keyframes daybreak{from{opacity:0}to{opacity:1}}
+@keyframes clouds{from{translate:-3.6% 0}to{translate:3.6% 0}}
+@keyframes print-sky{from{filter:contrast(0) brightness(2)}to{filter:contrast(1) brightness(1)}}
+@keyframes blessing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media (max-aspect-ratio:1/1){
+  #afterglow span:before{top:22%;left:-83%;right:-12%;mask-image:linear-gradient(transparent,#000 18%)}
+  #afterglow span:after{--pitch:6px}
+  #afterglow em{top:40%;font-size:5.7vw}
+}
+@media(prefers-reduced-motion:reduce){
+  #afterglow span:before,#afterglow span:after{animation:none}
+}
