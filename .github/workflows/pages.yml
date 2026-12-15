@@ -4,7 +4,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '17 * * * *'
+    - cron: '47 * * * *'
 
 permissions:
   contents: read
@@ -28,6 +29,7 @@ jobs:
         id: snapshot
         env:
           NETEASE_MUSIC_U: ${{ secrets.NETEASE_MUSIC_U }}
+          REFRESH_REPORT: ${{ secrets.GOATCOUNTER_TOKEN != '' && github.event.schedule == '17 * * * *' }}
         run: python3 -B .github/snapshot.py
       - name: Collect public files
         if: steps.snapshot.outputs.deploy == 'yes'
@@ -45,7 +47,14 @@ jobs:
             sed -i "s|src=\"$layer\"|src=\"data:image/webp;base64,$data\"|" _site/index.html
           done
           cp -r essays gallery music previews talk _site/
+          cp .github/traffic.js _site/
+          sed -i "s@</body>@<script defer src=\"/traffic.js?v=$GITHUB_SHA\"></script>\n</body>@" _site/index.html _site/music/index.html _site/essays/*/index.html
           if find _site \( -type l -o -iname '*.pdf' -o -name '*.tmp' -o -name '.*' \) | grep -q .; then exit 1; fi
+      - name: Render the README traffic chart
+        if: steps.snapshot.outputs.deploy == 'yes'
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 -B .github/traffic.py
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: steps.snapshot.outputs.deploy == 'yes'
         with:

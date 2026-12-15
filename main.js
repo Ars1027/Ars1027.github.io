@@ -104,6 +104,7 @@ function showArtwork(index) {
   const entry = works[artIndex]
   full.classList.remove('zoom')
   full.src = entry.image
+  window.siteEvent?.('art-' + entry.image.split('/').pop().split('.')[0])
   full.alt = 'Artwork '+(artIndex+1)+' of '+works.length
   galleryNav.querySelector('span').textContent = (artIndex+1)+' / '+works.length
   viewer.scrollTo(0,0)
@@ -118,6 +119,7 @@ dialog.onkeydown = e => {
   }
 }
 function preview(entry, article) {
+  window.siteEvent?.(article ? 'essay' : 'gallery')
   dialog.classList.toggle('art', !article)
   viewer.hidden = article
   galleryNav.hidden = article || site.gallery.length < 2
@@ -172,6 +174,12 @@ function addCard(entry,type) {
   paint(el,type,entry)
   if (direct) {
     el.href = entry.url
+    el.addEventListener('click', () => {
+      if (type === 'web') {
+        window.siteEvent?.('projects')
+        window.siteEvent?.('repo-' + new URL(entry.url).pathname.split('/').pop())
+      } else if (entry.title !== 'Music') window.siteEvent?.(entry.title.toLowerCase())
+    })
     el.target = '_blank'
     el.rel = 'noopener noreferrer'
     el.draggable = false

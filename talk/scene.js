@@ -28,6 +28,7 @@ const openTalk = (() => {
     if (leaving || !talk.open || !sky.hidden || log.open) return
     scene.inert = true
     sky.hidden = false
+    window.siteEvent?.('end')
     sky.focus({preventScroll:true})
     endingTimer = setTimeout(leave, 8500)
   }
@@ -36,7 +37,9 @@ const openTalk = (() => {
     line.textContent = current
     $('skip').disabled = true
     if (page.item === 'gal' || page.item === 'yuki') {
+      const before = read.size
       read.add(page.item)
+      if (before === 1 && read.size === 2) window.siteEvent?.('unlock')
       save(page.item, '1')
     }
     $('sky').hidden = !!page.answers || read.size < 2
@@ -91,6 +94,7 @@ const openTalk = (() => {
     } else {
       const link = site.links.find(entry => entry.title === key)
       option(key === 'Music' ? 'Open Music ↗' : 'Open GitHub ↗', null, link.url)
+      if (key === 'GitHub') options.lastElementChild.onclick = () => window.siteEvent?.('github')
     }
   }
   function conversation(delay) {
@@ -148,7 +152,10 @@ const openTalk = (() => {
     })
   }
 
-  $('sky').onclick = () => go({answers:[]}, secret)
+  $('sky').onclick = () => {
+    window.siteEvent?.('seven')
+    go({answers:[]}, secret)
+  }
   $('back').onclick = () => {
     const {answers,topic,item} = page
     if (answers?.length) go({answers:answers.slice(0,-1)})
@@ -251,6 +258,7 @@ const openTalk = (() => {
     actor.append(...portrait.children)
     render(true)
     talk.showModal()
+    window.siteEvent?.('talk')
     talk.scrollTop = 0
     transition(false)
   }

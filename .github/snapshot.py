@@ -17,6 +17,7 @@ def deployed(name):
 
 def main():
     scheduled = os.getenv("GITHUB_EVENT_NAME") == "schedule"
+    report_due = os.getenv("REFRESH_REPORT") == "true"
     live = None
     try:
         library = deployed("library")
@@ -34,7 +35,7 @@ def main():
     except Exception as error:
         # Avoid printing request headers, payloads or raw upstream errors.
         print(f"::warning::Music sync unavailable ({type(error).__name__}). Keeping last snapshot.")
-        if scheduled:
+        if scheduled and not (report_due and live):
             sys.exit(1)
     latest = saved("library")
     if not latest.get("daily") or latest.get("uid") != UID:
@@ -44,7 +45,7 @@ def main():
     ):
         sys.exit("Refusing to publish session data")
     deploy = "yes"
-    if scheduled and live and dict(live, updated=None) == dict(latest, updated=None) and samples == saved("samples"):
+    if scheduled and not report_due and live and dict(live, updated=None) == dict(latest, updated=None) and samples == saved("samples"):
         deploy = "no"
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
         print(f"deploy={deploy}", file=output)
