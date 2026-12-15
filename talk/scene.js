@@ -3,7 +3,7 @@ const openTalk = (() => {
   const talk = $('talk'), log = $('log'), options = $('options'), line = $('line')
   const actor = $('actor'), portrait = $('portrait')
   const scene = $('scene'), sky = $('afterglow')
-  const hello = "Hey, I'm Ars1027. Most of the buttons here take you somewhere. This one lets you stay and chat."
+  const hello = "Hey, I'm Ars1027. If you're curious about me or how this page works, pick a question."
   const home = 'Ask something else'
   const secret = 'Seven questions'
   let page = {}, current, timer, endingTimer, leaving = false
@@ -126,10 +126,11 @@ const openTalk = (() => {
       question.answers.forEach((title,i) => choose(title, {answers:[...answers,i]}))
       return
     }
-    const first = answers[0] ? 'Two skies, then. ' : 'One sky, then. '
-    const middle = answers[5] ? 'I’ll leave the window open. ' : 'I’ll save you a place beside my name. '
-    const last = answers[6] ? 'We can sit here until the light changes.' : 'On three, look up with me. One, two…'
-    say(first + middle + last, 0)
+    const endings = [
+      ["Same sky, then. Close the tab whenever you're ready—and look up once.", 'Same sky, then. Hoping is already enough to start with.'],
+      ["Two different skies, and still a good day. That's more than enough.", 'Even under two different skies, I hope yours clears up today.']
+    ]
+    say(endings[answers[0]][answers[6]], 0)
   }
 
   function render(opening = false) {

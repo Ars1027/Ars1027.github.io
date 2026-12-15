@@ -1,7 +1,7 @@
 const topics = {
   who: {
     title: 'Who are you?',
-    line: "Depends on where we met. In a paper, on GitHub, or at a Poppin’Party show?",
+    line: "Depends on how you found this page—through a paper, GitHub, or some galgame or BanG Dream QQ group.",
     items: {
       intro: {
         title: 'Introduce yourself.',
@@ -9,7 +9,7 @@ const topics = {
       },
       research: {
         title: 'What do you study?',
-        line: "Embodied AI and computer vision. Say there's a cup on the desk. How does a robot see it, then reach out and pick it up?"
+        line: "I focus on embodied AI and computer vision."
       },
       dev: {
         title: 'What have you built?',
@@ -18,7 +18,7 @@ const topics = {
       },
       handle: {
         title: 'Why Ars1027?',
-        line: "I'm a BanG Dream! fan. My favorite is Arisa Ichigaya from Poppin’Party. The Ars in my name is a little nod to her."
+        line: "I'm a BanG Dream! fan, and my favorite is Arisa Ichigaya from Poppin’Party. Ars is from her name, and 1027 is her birthday."
       }
     }
   },
@@ -37,7 +37,7 @@ const topics = {
       },
       art: {
         title: 'How do you make your art?',
-        line: 'I like tinkering with open models like Anima, Krea2 and MOSS-IMAGE. Half the fun is changing one little thing to see what happens.',
+        line: 'Mostly messing around with open models like Anima, Krea2, and MOSS-IMAGE. I like tweaking one small parameter just to see where it breaks or surprises me.',
         link: 'gallery'
       },
       gym: {
@@ -48,15 +48,15 @@ const topics = {
   },
   why: {
     title: 'Why make this site?',
-    line: 'Did the dots catch your eye first, or was it the girl looking back at you?',
+    line: "Mostly wanted a place of my own that didn't look like a standard resume template.",
     items: {
       design: {
         title: 'Where did the idea come from?',
-        line: 'I pictured my desk from above. A paper under a drawing, a song playing, something half finished. I wanted you to be able to move things around.'
+        line: "I wanted it to feel like a messy desk you can actually drag things around on—papers, drawings, music, whatever I'm working on."
       },
       yuki: {
         title: 'Why Yuki Minakami?',
-        line: 'Yuki Minakami is from Wonderful Everyday. She’s one of my all-time favorite characters. With her here, opening this page feels a bit like coming home.'
+        line: "Yuki Minakami from Wonderful Everyday. She's been one of my favorite characters for a long time, so I wanted her to be the first thing you see here."
       }
     }
   },
@@ -80,7 +80,7 @@ const topics = {
       },
       icons: {
         title: 'What are the four icons?',
-        line: 'The little TV is Bilibili, the cat is GitHub, and the swirl opens my NetEase Cloud Music page. The speech bubble? You found it.'
+        line: 'The TV is Bilibili, the cat is GitHub, the swirl is my NetEase Cloud Music page, and the speech bubble is right here.'
       }
     }
   }
@@ -89,35 +89,36 @@ const topics = {
 // A visitor and the person on the other side of the screen, looking up.
 const skyQuestions = [
   {
-    line: 'If we both look up right now, will we see the same sky?',
-    answers: ['Yes. One sky.', 'No. Different horizons.']
+    line: 'If we both look up right now, are we looking at the same sky?',
+    answers: ['Yes. Same sky.', 'No. Two different ones.']
   },
   {
-    line: 'You call it blue. How could I tell if your blue looks anything like mine?',
-    answers: ['Let me paint it for you.', 'You might never know.']
+    line: 'You call it blue. How do I know your blue looks anything like mine?',
+    answers: ["You don't.", 'We just agree to call it blue.']
   },
   {
-    line: 'I close my eyes. For a moment, the whole sky fits behind my eyelids. Where is it now?',
-    alternate: 'Then let me try it blind. When I close my eyes and still see blue, where is the sky?',
-    answers: ['Still above your head.', 'In the light you remember.']
+    line: 'Then close your eyes for a second. When the blue is gone, is the sky still there?',
+    alternate: 'Just a word we share, then. If you close your eyes and let go of the word, is the sky still there?',
+    answers: ['Of course it is.', "Only as long as I'm looking."]
   },
   {
-    line: 'Suppose I forget this afternoon. If you tell me about it tomorrow, whose memory will I have?',
-    alternate: 'If that light fades and you describe its color to me tomorrow, whose memory will I have?',
-    answers: ['Yours. You were here.', 'Ours, from then on.']
+    line: "You sound sure. Yet everything you can tell me about it has to pass through words. What about the part that won't fit?",
+    alternate: "If the world stops where your eyes stop, what about the part that won't fit into words at all?",
+    answers: ['You leave it unsaid.', 'You still try to point at it.']
   },
   {
-    line: 'I wrote these words before you came here. Who is speaking to you now?',
-    alternate: 'Ours. I like that. I wrote this long before you arrived, though. Who is speaking to you now?',
-    answers: ['You, a little while ago.', 'The voice in my head.']
+    line: 'I typed these lines long before you opened this page. So who is talking to you right now?',
+    alternate: 'Pointing at it through a screen, then. I typed these lines long before you opened this page—who is talking to you right now?',
+    answers: ['You, from earlier.', 'Just my own head reading it.']
   },
   {
-    line: 'I left a little space at the end of the page. What would you put there?',
-    alternate: 'Then let that voice finish this page. What would you write in the space I left at the end?',
-    answers: ['My name.', 'An open window.']
+    line: 'And this page only exists while the tab is open. Once you close it, does any of this stay?',
+    alternate: 'Your own head, inside a browser tab. Once you close it, does any of this stay?',
+    answers: ['Maybe a line or two.', 'No. It goes back to nothing.']
   },
   {
-    line: 'One last question. When you close this page, will you look up for a second?',
-    answers: ['Yes. Let’s look up together.', 'Stay with me a little longer.']
+    line: 'One last thing. Even if we can never prove we share the same world—can today still be a good day?',
+    alternate: 'Back to nothing, then. Even so—even if none of this can be proved—can today still be a good day?',
+    answers: ['Yeah. It can.', 'I hope so.']
   }
 ]
