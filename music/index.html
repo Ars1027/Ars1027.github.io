@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Music · Ars1027</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="music.css">
+  <script defer src="library.js"></script>
+  <script defer src="samples.js"></script>
+  <script defer src="music.js"></script>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="../index.html">← Ars1027</a>
+      <span><img src="../neteasecloudmusic.svg" width="19" height="19" alt="">NetEase Cloud Music</span>
+    </nav>
+    <header>
+      <div class="profile">
+        <img id="avatar" alt="" width="90" height="90">
+        <div>
+          <h1><span id="name"></span><small id="level"></small></h1>
+          <div id="uid"></div>
+          <p id="signature" lang="zh-CN"></p>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+    <section id="spotlight" aria-label="Featured track">
+      <img id="sleeve" alt="">
+      <div class="info">
+        <div class="eyebrow" id="context"></div>
+        <h2 id="track" aria-live="polite"></h2>
+        <p id="credit"></p>
+      </div>
+      <div class="controls">
+        <button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="position"></span>
+        <button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <a id="song" target="_blank" rel="noopener noreferrer">Song page ↗</a>
+      </div>
+    </section>
+    <div class="columns">
+      <section>
+        <div class="section-head">
+          <h2>Top tracks</h2>
+          <div class="switch" id="period">
+            <button aria-pressed="true">Weekly</button><button aria-pressed="false">All time</button>
+          </div>
+        </div>
+        <div id="tracks"></div>
+        <button id="more">Show all</button>
+      </section>
+      <section>
+        <div class="section-head">
+          <h2>Playlists</h2>
+          <div class="switch" id="group">
+            <button aria-pressed="true">Created</button><button aria-pressed="false">Saved</button>
+          </div>
+        </div>
+        <div id="shelf"></div>
+        <button id="expand">Show all</button>
+      </section>
+    </div>
+    <footer><a href="#top">Back to top ↑</a><span id="sync"></span></footer>
+  </main>
+  <dialog id="list" aria-labelledby="listname">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <div class="album"><img id="art" alt="" width="92" height="92"><div><h2 id="listname"></h2><p id="creator"></p></div></div>
+    <div id="items"></div>
+    <p id="summary"></p>
+  </dialog>
+</body>
+</html>

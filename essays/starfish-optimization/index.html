@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Extracting thin-film physical parameters from glow discharge data using starfish optimization and a quantitative depth-profiling model · Ars1027</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../reader.css">
+  <script defer src="../reader.js"></script>
+</head>
+<body id="top">
+<main>
+  <nav aria-label="Contents">
+      <a href="../../index.html">← Ars1027</a>
+      <a href="#top">Overview</a>
+      <a href="#problem">What can one profile tell us?</a>
+      <a href="#search">Comparing candidate structures</a>
+      <a href="#modes">Three ways to use the method</a>
+      <a href="#example">The Ni/Cr example</a>
+      <a href="#original">Original pages</a>
+      <a class="sub" href="#page-1">Abstract · 1</a>
+      <a class="sub" href="#page-2">Claims · 2</a>
+      <a class="sub" href="#page-4">Description · 4</a>
+      <a class="sub" href="#page-8">Examples · 8</a>
+      <a class="sub" href="#page-18">Drawings · 18</a>
+  </nav>
+  <article>
+    <header>
+      <div class="meta"><span>Patent application</span><time datetime="2026-07-24">2026-07-24</time></div>
+      <h1>Extracting thin-film physical parameters from glow discharge data using starfish optimization and a quantitative depth-profiling model</h1>
+      <p lang="zh-CN">基于海星优化算法和深度剖析定量模型从辉光放电数据提取薄膜物理参数的方法</p>
+      <p>CN 122451361 A · Shantou University</p>
+      <p lang="zh-CN">刘恭文、陈子星、杨敬诚、连松友、王江涌</p>
+    </header>
+    <section aria-label="English overview">
+      <h2 id="problem">What can one profile tell us?</h2>
+      <p>The shape of a glow discharge signal reflects both the structure of a film and the way material leaves its surface during measurement. For example, a gradual change in intensity can come from an uneven crater crossing an otherwise sharp interface.</p>
+      <p>This application describes how to estimate individual layer thicknesses, initial roughness, roughness growth and crater geometry from a single depth profile.</p>
+      <h2 id="search">Comparing candidate structures</h2>
+      <p>The procedure starts by normalizing the measured intensities. Each candidate in the starfish optimization algorithm (SFOA) encodes a set of physical parameters. The MRI-CRAS forward model uses those parameters to simulate the signal that the instrument would record.</p>
+      <figure><img loading="lazy" src="figure-1.png" width="1421" height="2291" alt="Figure 1"><figcaption>Figure 1 · From a measured profile to a set of physical parameters and a reconstructed film.</figcaption></figure>
+      <p>The root mean square difference between the simulated and measured signals scores each candidate. The search explores different regions of the parameter space and refines promising candidates.</p>
+      <h2 id="modes">Three ways to use the method</h2>
+      <p>For a reference film with known thicknesses, the search can focus on the parameters that describe distortion. If those parameters are already available, it can recover the film structure alone. The third mode estimates both groups together.</p>
+      <p>The application tests these modes on simulated multilayer films. Adding noise to the simulated profiles makes it possible to measure how the recovered thicknesses change when the input signal becomes less precise.</p>
+      <h2 id="example">The Ni/Cr example</h2>
+      <p>In the experimental example, eight nickel and chromium pairs lie on silicon (111). The search estimates 19 parameters simultaneously from the nickel profile.</p>
+      <figure><img loading="lazy" src="figure-2.png" width="1421" height="3082" alt="Figure 9"><figcaption>Figure 9 · Measured and fitted nickel intensities, the decline in fitting error and the recovered thicknesses for the sixteen layers.</figcaption></figure>
+      <p>The application reports a mean deviation of 1.58 nm per layer from the microscopy measurements. The deviation was 0.26 nm for layer 6 and 3.20 nm for layer 11. The layer-by-layer comparison shows the variation behind the mean.</p>
+    </section>
+    <section aria-labelledby="original">
+      <h2 id="original">Original pages</h2>
+      <p class="hint">26 pages in Chinese · Select a page or figure to enlarge it.</p>
+      <div class="chapters"><a href="#page-1">Abstract</a> <a href="#page-2">Claims</a> <a href="#page-4">Description</a> <a href="#page-8">Examples</a> <a href="#page-18">Drawings</a></div>
+      <figure id="page-1" class="page"><img loading="lazy" src="page-1.webp" width="1696" height="2400" alt="page 1 of 26"><figcaption>1 / 26</figcaption></figure>
+      <figure id="page-2" class="page"><img loading="lazy" src="page-2.webp" width="1696" height="2400" alt="page 2 of 26"><figcaption>2 / 26</figcaption></figure>
+      <figure id="page-3" class="page"><img loading="lazy" src="page-3.webp" width="1696" height="2400" alt="page 3 of 26"><figcaption>3 / 26</figcaption></figure>
+      <figure id="page-4" class="page"><img loading="lazy" src="page-4.webp" width="1696" height="2400" alt="page 4 of 26"><figcaption>4 / 26</figcaption></figure>
+      <figure id="page-5" class="page"><img loading="lazy" src="page-5.webp" width="1696" height="2400" alt="page 5 of 26"><figcaption>5 / 26</figcaption></figure>
+      <figure id="page-6" class="page"><img loading="lazy" src="page-6.webp" width="1696" height="2400" alt="page 6 of 26"><figcaption>6 / 26</figcaption></figure>
+      <figure id="page-7" class="page"><img loading="lazy" src="page-7.webp" width="1696" height="2400" alt="page 7 of 26"><figcaption>7 / 26</figcaption></figure>
+      <figure id="page-8" class="page"><img loading="lazy" src="page-8.webp" width="1696" height="2400" alt="page 8 of 26"><figcaption>8 / 26</figcaption></figure>
+      <figure id="page-9" class="page"><img loading="lazy" src="page-9.webp" width="1696" height="2400" alt="page 9 of 26"><figcaption>9 / 26</figcaption></figure>
+      <figure id="page-10" class="page"><img loading="lazy" src="page-10.webp" width="1696" height="2400" alt="page 10 of 26"><figcaption>10 / 26</figcaption></figure>
+      <figure id="page-11" class="page"><img loading="lazy" src="page-11.webp" width="1696" height="2400" alt="page 11 of 26"><figcaption>11 / 26</figcaption></figure>
+      <figure id="page-12" class="page"><img loading="lazy" src="page-12.webp" width="1696" height="2400" alt="page 12 of 26"><figcaption>12 / 26</figcaption></figure>
+      <figure id="page-13" class="page"><img loading="lazy" src="page-13.webp" width="1696" height="2400" alt="page 13 of 26"><figcaption>13 / 26</figcaption></figure>
+      <figure id="page-14" class="page"><img loading="lazy" src="page-14.webp" width="1696" height="2400" alt="page 14 of 26"><figcaption>14 / 26</figcaption></figure>
+      <figure id="page-15" class="page"><img loading="lazy" src="page-15.webp" width="1696" height="2400" alt="page 15 of 26"><figcaption>15 / 26</figcaption></figure>
+      <figure id="page-16" class="page"><img loading="lazy" src="page-16.webp" width="1696" height="2400" alt="page 16 of 26"><figcaption>16 / 26</figcaption></figure>
+      <figure id="page-17" class="page"><img loading="lazy" src="page-17.webp" width="1696" height="2400" alt="page 17 of 26"><figcaption>17 / 26</figcaption></figure>
+      <figure id="page-18" class="page"><img loading="lazy" src="page-18.webp" width="1696" height="2400" alt="page 18 of 26"><figcaption>18 / 26</figcaption></figure>
+      <figure id="page-19" class="page"><img loading="lazy" src="page-19.webp" width="1696" height="2400" alt="page 19 of 26"><figcaption>19 / 26</figcaption></figure>
+      <figure id="page-20" class="page"><img loading="lazy" src="page-20.webp" width="1696" height="2400" alt="page 20 of 26"><figcaption>20 / 26</figcaption></figure>
+      <figure id="page-21" class="page"><img loading="lazy" src="page-21.webp" width="1696" height="2400" alt="page 21 of 26"><figcaption>21 / 26</figcaption></figure>
+      <figure id="page-22" class="page"><img loading="lazy" src="page-22.webp" width="1696" height="2400" alt="page 22 of 26"><figcaption>22 / 26</figcaption></figure>
+      <figure id="page-23" class="page"><img loading="lazy" src="page-23.webp" width="1696" height="2400" alt="page 23 of 26"><figcaption>23 / 26</figcaption></figure>
+      <figure id="page-24" class="page"><img loading="lazy" src="page-24.webp" width="1696" height="2400" alt="page 24 of 26"><figcaption>24 / 26</figcaption></figure>
+      <figure id="page-25" class="page"><img loading="lazy" src="page-25.webp" width="1696" height="2400" alt="page 25 of 26"><figcaption>25 / 26</figcaption></figure>
+      <figure id="page-26" class="page"><img loading="lazy" src="page-26.webp" width="1696" height="2400" alt="page 26 of 26"><figcaption>26 / 26</figcaption></figure>
+    </section>
+    <footer><a href="../../index.html">← Ars1027</a><a href="#top">Back to top ↑</a></footer>
+  </article>
+</main>
+<dialog aria-label="Enlarged view">
+  <button aria-label="Close" autofocus>×</button>
+  <img alt="">
+</dialog>
+</body>
+</html>

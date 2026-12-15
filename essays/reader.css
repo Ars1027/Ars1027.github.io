@@ -1,0 +1,48 @@
+@font-face{font-family:Dot;src:url(../dot.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html{scroll-padding-top:32px}
+body{margin:0;background:#f7f4ec;color:#111;font:1.05rem/1.8 Dot,"Microsoft YaHei",sans-serif}
+main{display:grid;grid-template-columns:180px minmax(0,760px);gap:40px;justify-content:center;padding:64px 24px 90px}
+nav{position:sticky;top:64px;align-self:start;max-height:calc(100dvh - 88px);overflow:auto;display:grid;gap:10px;padding:12px 0;font-size:.86rem;line-height:1.35}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none}
+nav a:first-child{font-size:1.1rem;margin-bottom:18px}
+nav a.sub{margin-left:16px;color:#555}
+nav a:hover,nav a[aria-current]{text-decoration:underline}
+article{background:#fff;border:2px solid;box-shadow:12px 12px #111;padding:48px;overflow-wrap:anywhere}
+header{border-bottom:1px solid;padding-bottom:22px;margin-bottom:28px}
+.meta{display:flex;justify-content:space-between;gap:10px;margin:-30px -26px 28px;font: .9rem/1.5 monospace;color:#555}
+h1,h2{line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(1.55rem,3vw,2rem);margin:0 0 18px}
+h2{font-size:1.45rem;margin:2.1em 0 .7em}
+p{margin:0 0 1.1em}
+header p{font-size:.92rem;margin:.4em 0 0}
+header p[lang]{font-size:1rem;margin-bottom:.9em}
+header small{display:block;color:#555}
+figure{margin:32px 0;text-align:center}
+button{color:inherit;font:inherit;cursor:pointer;background:white}
+figure button{display:block;width:100%;padding:0;border:0;cursor:zoom-in}
+img{display:block;max-width:100%;height:auto;margin:auto}
+figcaption,.hint,.chapters{color:#555;font-size:.92rem;line-height:1.6;margin-top:12px}
+.chapters{display:flex;flex-wrap:wrap;gap:8px 18px;color:#111}
+.page{margin:24px -20px}
+.page img{width:100%;border:1px solid #bbb}
+.page figcaption{text-align:right;margin-top:4px;font: .84rem/1.4 monospace}
+article>footer{display:flex;justify-content:space-between;border-top:1px solid;padding-top:20px;margin-top:44px;font-size:.9rem}
+html:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#222;overscroll-behavior:contain}
+dialog img{cursor:zoom-out;max-width:none;width:min(1500px,max(100%,980px))}
+dialog button{position:fixed;top:14px;right:18px;border:2px solid white;background:#111;color:white;line-height:36px;width:42px;font-size:24px}
+@media(max-width:900px){
+  html{scroll-padding-top:66px}
+  main{display:block;max-width:808px;margin:auto;padding-top:0}
+  nav{top:0;display:flex;align-items:center;gap:18px;white-space:nowrap;background:#f7f4ec;max-height:none;padding:16px 0}
+  nav a:first-child,nav a.sub{margin:0}
+}
+@media(max-width:600px){
+  main{padding:0 16px 44px 10px}
+  article{padding:24px 18px;box-shadow:6px 6px #111}
+  .meta{margin:-10px -4px 24px;font-size:.8rem}
+  .page{margin:22px -14px}
+  body{font-size:1rem}
+}

@@ -1,0 +1,10 @@
+/_sources/
+/tools/*
+!/tools/sync_music.py
+/yuki.png
+/_site/
+*.pdf
+*.zip
+.env*
+__pycache__/
+*.tmp

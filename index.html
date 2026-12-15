@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ars1027</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<body>
+  <main aria-label="Ars1027">
+    <canvas aria-hidden="true"></canvas>
+    <div id="world">
+      <section id="profile">
+        <h1>Ars1027</h1>
+        <p aria-live="polite">What do u want?</p>
+        <div id="portrait">
+          <img src="yuki-sclera.png" alt="" draggable="false">
+          <img class="eye" src="yuki-eye-l.png" alt="" draggable="false">
+          <img class="eye" src="yuki-eye-r.png" alt="" draggable="false">
+          <img src="yuki-base.png" alt="Yuki Minakami" draggable="false">
+        </div>
+        <nav aria-label="Discover">
+          <button data-group="essay">Essay</button>
+          <button data-group="projects">Projects</button>
+          <button data-group="gallery">Gallery</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <div id="viewer" hidden><img id="full" alt=""></div>
+    <div id="publication"></div>
+    <h2 id="title"></h2>
+    <div id="gallery-nav" hidden>
+      <button type="button" aria-label="Previous artwork">←</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Next artwork">→</button>
+    </div>
+    <div id="details">
+      <div id="original" lang="zh-CN"></div>
+      <div class="abstract">
+        <a id="cover" target="_blank" rel="noopener noreferrer"><img alt="Read online"></a>
+        <div>
+          <div id="credit"></div>
+          <div id="authors"></div>
+          <small id="contribution"></small>
+          <p id="note"></p>
+        </div>
+      </div>
+      <footer>
+        <a id="source" target="_blank" rel="noopener noreferrer"></a>
+        <a id="publisher" target="_blank" rel="noopener noreferrer" hidden>Paper homepage ↗</a>
+      </footer>
+    </div>
+  </dialog>
+  <script src="content.js"></script>
+  <script src="gallery/index.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+

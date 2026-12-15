@@ -1,0 +1,150 @@
+@font-face{font-family:Dot;src:url(../dot.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#0b0b0b;--dim:#535353;--rule:2px solid var(--ink)}
+body{margin:0;background:#f6f5f0;color:var(--ink);font:16px/1.45 Dot,"Microsoft YaHei",monospace}
+button,a{background:none;color:inherit;font:inherit;border:none;padding:0;cursor:pointer;text-decoration:none;text-align:inherit}
+button:focus-visible,a:focus-visible{outline:2px dashed black;outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1,h2,.stats strong,.album h2{font:bold 28px/1.1 Arial,"Microsoft YaHei",sans-serif;letter-spacing:-.055em}
+img{display:block;object-fit:cover}
+main{max-width:1170px;width:92%;margin:34px auto 64px;padding:0 clamp(22px,3vw,44px);border:var(--rule);box-shadow:9px 9px;background:white}
+nav,header,.profile,.stats,.controls,.section-head,.switch,footer,nav span,.album,h1{display:flex;align-items:center}
+nav,header,.section-head,footer{justify-content:space-between}
+nav{border-bottom:var(--rule);height:64px}
+nav span{gap:10px}
+nav img{filter:brightness(0)}
+nav a,footer a{font-weight:bold}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+header{gap:18px;padding:28px 0}
+.profile{gap:18px}
+#avatar{border:var(--rule);border-radius:50%;filter:grayscale(1) contrast(1.12)}
+h1{font-size:34px;gap:12px}
+small{font:italic bold 14px Arial;letter-spacing:0;color:white;background:var(--ink);padding:3px 8px;transform:rotate(-5deg)}
+#uid,#signature{font-size:14px;margin-top:6px}
+#uid,.stats span,.card span,.copy span,.num,#summary,#creator,footer{color:var(--dim);font-size:14px}
+.stats{gap:clamp(16px,3vw,42px)}
+.stats>div{display:grid;gap:5px;text-align:right}
+.stats strong{font-size:30px;line-height:36px}
+.chart{width:142px}
+.bars{display:flex;gap:5px;height:36px;justify-content:end}
+.bars button{width:16px;position:relative}
+.bars button:after{content:"";background:black;position:absolute;inset:auto 0 0;height:var(--h)}
+.bars button:hover:after,.bars button:focus:after{background:repeating-linear-gradient(-45deg,white 0 2px,black 2px 4px);border:var(--rule)}
+/* The art and the type sit on opposite diagonals, as in the printed panel. */
+#spotlight{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border:3px solid;display:grid;align-items:center;background:radial-gradient(circle,#0c0c0c 1.45px,transparent 1.65px) 0 0/7px 7px}
+#sleeve{position:absolute;z-index:-1;top:50%;right:-3%;width:55%;aspect-ratio:1;transform:translateY(-50%) rotate(8deg);filter:grayscale(1) contrast(1.12);border:4px solid;background:white}
+.info{min-height:clamp(280px,33cqw,365px);width:61%;display:flex;flex-direction:column;justify-content:center;align-items:start;padding:4cqw 0 4cqw 4cqw;transform:rotate(-7deg)}
+.eyebrow,#track{color:white;background:#080808}
+.eyebrow{max-width:92%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:italic 900 clamp(16px,2.75cqw,32px)/1 Arial,"Microsoft YaHei",sans-serif;letter-spacing:-.055em;text-transform:uppercase;padding:.25em .65em .22em 1.5em;margin-left:-6cqw;transform:rotate(-1.5deg)}
+#track{max-width:100%;font:800 clamp(21px,var(--size),90px)/1.14 Arial,"Yu Mincho","Songti SC",SimSun,serif;letter-spacing:-.035em;padding:.11em .28em .15em;overflow-wrap:anywhere;text-wrap:balance;margin:2cqw 0 1cqw}
+#credit{font:bold clamp(14px,2.15cqw,25px)/1.2 Arial,"Microsoft YaHei",sans-serif;background:white;border:var(--rule);max-width:90%;margin-left:4cqw;overflow-wrap:anywhere;padding:.25em .75em;box-shadow:3px 3px}
+.controls{position:absolute;right:-1px;bottom:-1px;font-size:14px;background:white;border:var(--rule);border-right:0;border-bottom:0}
+.controls button,.controls a,form button{display:grid;place-items:center;height:40px}
+.controls button,form button{width:40px}
+.controls a{border-left:var(--rule);padding:0 14px}
+.controls svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.5}
+.controls button:hover,.controls a:hover,.switch [aria-pressed=true],.switch button:hover,#more:hover,#expand:hover,form button{color:white;background:var(--ink)}
+#position{min-width:70px;text-align:center}
+.columns{display:grid;grid-template-columns:1fr 1.04fr;gap:5%;padding:38px 0 48px}
+.columns section{min-width:0}
+.section-head{gap:6px;padding-bottom:12px;border-bottom:var(--rule);margin-bottom:12px}
+.switch{border:var(--rule);font-size:14px}
+.switch button{padding:4px 12px}
+.switch button+button{border-left:var(--rule)}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:10px 4px;border-bottom:1px solid #d5d5d5}
+.row img{width:46px;height:46px;border:1px solid black}
+.copy{flex:1;min-width:0}
+.copy strong,.copy span,.card strong,.card span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy strong,.card strong{font:600 15px/1.5 Arial,"Microsoft YaHei",sans-serif}
+.copy span{margin-top:2px}
+.row:hover,.row:focus-visible{background:#f1f1ee}
+.num{min-width:26px;text-align:center;color:var(--ink)}
+.row.current .num{background:var(--ink);color:white;transform:rotate(-7deg)}
+.score{width:13%;height:4px;background:linear-gradient(to right,black var(--value),#ddd var(--value))}
+.plays{min-width:28px;text-align:right;font-size:14px}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;padding-top:10px}
+.card{min-width:0}
+.card img{width:100%;aspect-ratio:1;border:var(--rule);box-shadow:3px 3px;transition:transform .24s,box-shadow .24s}
+.card:is(:hover,:focus-visible) img{transform:translateY(-4px) rotate(-3deg) scale(1.035);box-shadow:5px 5px}
+.card strong{margin-top:11px;font-size:14px}
+#more,#expand{display:block;margin:25px auto 0;padding:7px 18px;border:var(--rule);font-size:15px;box-shadow:3px 3px var(--ink)}
+footer{border-top:var(--rule);padding:20px 0;gap:10px;flex-wrap:wrap}
+dialog{width:min(520px,92vw);max-width:92vw;max-height:84dvh;padding:24px;border:3px solid;color:inherit;box-shadow:8px 8px;overscroll-behavior:contain}
+dialog::backdrop{background:#000a}
+html:has(dialog[open]){overflow:hidden}
+form{position:sticky;top:0;height:0;z-index:1}
+form button{position:absolute;right:0;font-size:26px;border:2px solid white}
+.album{gap:16px;padding:0 42px 18px 0;margin-bottom:6px;border-bottom:var(--rule)}
+.album img{border:var(--rule);box-shadow:3px 3px}
+.album h2{font-size:21px;overflow-wrap:anywhere}
+#creator{margin-top:7px}
+#summary{text-align:center;margin-top:18px}
+@media(max-width:1020px){
+  main{width:95%;padding:0 22px}
+  #avatar{width:72px;height:72px}
+  .profile,.stats{gap:14px}
+  .stats strong{font-size:23px}
+  .columns{gap:3.5%}
+  .row{gap:8px}
+  #shelf{gap:17px 12px}
+  .switch button{padding:5px 9px}
+}
+@media(max-width:820px){
+  main{max-width:660px;width:94%;margin:18px auto 34px;box-shadow:5px 5px;padding:0 18px}
+  header{align-items:start;flex-direction:column;gap:18px;padding:22px 0}
+  .stats{width:100%;justify-content:space-between;gap:6px}
+  .stats>div{text-align:left;gap:1px}
+  .stats .chart{text-align:right}
+  .columns{grid-template-columns:100%;gap:36px;padding:28px 0}
+  .info{min-height:45cqw;padding:7cqw 0 max(60px,10cqw) 4cqw}
+  #sleeve{width:62%;right:-9%}
+  #track{font-size:clamp(20px,calc(var(--size) * 1.15),55px)}
+  .controls button,.controls a{height:36px;font-size:13px}
+  nav{height:54px;font-size:14px}
+  h1{font-size:28px}
+  h2{font-size:23px}
+}
+@media(max-width:540px){
+  main{width:calc(100% - 26px);padding:0 14px;margin-top:10px}
+  #avatar{width:56px;height:56px}
+  .profile{gap:10px}
+  nav,footer,#uid,#signature,.stats span,.card span,.copy span,.num,.plays{font-size:12px}
+  nav span{gap:5px}
+  nav img{width:16px}
+  h1{font-size:25px}
+  #uid,#signature{margin-top:4px}
+  .stats strong{font-size:20px;line-height:30px}
+  .chart{width:116px}
+  .bars{height:30px;gap:4px}
+  .bars button{width:13px}
+  #spotlight{border-width:2px;background-size:6px 6px;background-image:radial-gradient(circle,#111 1.1px,transparent 1.35px)}
+  .info{min-height:69cqw;width:65%;padding:9cqw 0 max(55px,16cqw) 3cqw}
+  #sleeve{width:78%;right:-25%;border-width:3px}
+  .eyebrow{font-size:5.4cqw;margin:0 0 4cqw -6cqw}
+  #track{font-size:clamp(17px,calc(var(--size) * 1.22),43px);margin:1cqw 0 2cqw}
+  #credit{font-size:14px;margin-left:7cqw}
+  .controls{font-size:12px}
+  .controls button{width:34px}
+  .controls a{padding:0 9px}
+  #position{min-width:56px}
+  .switch{font-size:12px}
+  .switch button{padding:6px 8px}
+  .score{display:none}
+  .row{padding:9px 0;gap:7px}
+  .row img{width:38px;height:38px}
+  .copy strong,.card strong{font-size:13px}
+  .num{min-width:21px}
+  dialog{padding:14px}
+  .album img{width:64px;height:64px}
+}
+@media(max-width:370px){
+  .info{padding-left:5cqw}
+  .stats strong{font-size:17px}
+  #shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h2{font-size:20px}
+  .switch button{padding-inline:6px}
+  #uid{font-size:11px}
+  #sleeve{width:85%;right:-33%}
+}
+@media(prefers-reduced-motion:reduce){.card img{transition:none}.card:hover img{transform:none}}
