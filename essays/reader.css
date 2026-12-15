@@ -1,6 +1,6 @@
 @font-face{font-family:Dot;src:url(../dot.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
-html{scroll-padding-top:32px}
+html{color-scheme:only light;scroll-padding-top:32px}
 body{margin:0;background:#f7f4ec;color:#111;font:1.05rem/1.8 Dot,"Microsoft YaHei",sans-serif}
 main{display:grid;grid-template-columns:180px minmax(0,760px);gap:40px;justify-content:center;padding:64px 24px 90px}
 nav{position:sticky;top:64px;align-self:start;max-height:calc(100dvh - 88px);overflow:auto;display:grid;gap:10px;padding:12px 0;font-size:.86rem;line-height:1.35}

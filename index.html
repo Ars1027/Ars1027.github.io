@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Ars1027</title>
 <link rel="preload" as="image" href="yuki-base.webp" fetchpriority="high">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
@@ -31,6 +32,28 @@
               if (!base.naturalWidth) {
                 base.src = 'yuki-base.png'
                 try { await base.decode() } catch { return }
+              }
+              // Some mobile night modes invert small transparent eyes independently.
+              // On touch screens, present the same layers as one canvas until a mouse is used.
+              if (matchMedia('(pointer: coarse)').matches && layers.every(img => img.naturalWidth)) {
+                const still = document.createElement('canvas')
+                still.width = base.naturalWidth
+                still.height = base.naturalHeight
+                still.role = 'img'
+                still.setAttribute('aria-label', base.alt)
+                const ctx = still.getContext('2d')
+                if (ctx) {
+                  for (const img of layers) ctx.drawImage(img, 0, 0, still.width, still.height)
+                  base.after(still)
+                  const restore = event => {
+                    if (event.pointerType === 'touch') return
+                    window.removeEventListener('pointermove', restore)
+                    still.remove()
+                    for (const layer of layers) layer.style.visibility = ''
+                  }
+                  window.addEventListener('pointermove', restore)
+                  return
+                }
               }
               for (const layer of layers) layer.style.visibility = ''
             })
