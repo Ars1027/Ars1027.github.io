@@ -36,6 +36,12 @@ jobs:
           cp index.html main.js content.js style.css dot.woff2 OFL.txt _site/
           cp bilibili.svg github.svg neteasecloudmusic.svg favicon.ico favicon.png apple-touch-icon.png _site/
           cp yuki-base.png yuki-eye-l.png yuki-eye-r.png yuki-sclera.png _site/
+          cp yuki-base.webp _site/
+          # Inline the small eye layers so only the portrait base needs a request.
+          for layer in yuki-sclera.webp yuki-eye-l.webp yuki-eye-r.webp; do
+            data=$(base64 -w0 "$layer")
+            sed -i "s|src=\"$layer\"|src=\"data:image/webp;base64,$data\"|" _site/index.html
+          done
           cp -r essays gallery music previews talk _site/
           if find _site \( -type l -o -iname '*.pdf' -o -name '*.tmp' -o -name '.*' \) | grep -q .; then exit 1; fi
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

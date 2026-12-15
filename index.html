@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ars1027</title>
+<link rel="preload" as="image" href="yuki-base.webp" fetchpriority="high">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -15,11 +16,26 @@
         <h1>Ars1027</h1>
         <p aria-live="polite">What do u want?</p>
         <div id="portrait">
-          <img src="yuki-sclera.png" alt="" draggable="false">
-          <img class="eye" src="yuki-eye-l.png" alt="" draggable="false">
-          <img class="eye" src="yuki-eye-r.png" alt="" draggable="false">
-          <img src="yuki-base.png" alt="Yuki Minakami" draggable="false">
+          <img src="yuki-sclera.webp" alt="" draggable="false">
+          <img class="eye" src="yuki-eye-l.webp" alt="" draggable="false">
+          <img class="eye" src="yuki-eye-r.webp" alt="" draggable="false">
+          <img src="yuki-base.webp" alt="Yuki Minakami" draggable="false" fetchpriority="high">
         </div>
+        <script>
+          // Reveal the four layers together, even if Talk opens while they load.
+          {
+            const layers = [...document.querySelectorAll('#portrait img')]
+            for (const layer of layers) layer.style.visibility = 'hidden'
+            const base = layers[layers.length - 1]
+            Promise.allSettled(layers.map(layer => layer.decode())).then(async () => {
+              if (!base.naturalWidth) {
+                base.src = 'yuki-base.png'
+                try { await base.decode() } catch { return }
+              }
+              for (const layer of layers) layer.style.visibility = ''
+            })
+          }
+        </script>
         <nav aria-label="Discover">
           <button data-group="essay">Essay</button>
           <button data-group="projects">Projects</button>
