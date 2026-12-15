@@ -6,6 +6,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="talk/scene.css">
 <body>
   <main aria-label="Ars1027">
     <canvas aria-hidden="true"></canvas>
@@ -27,7 +28,7 @@
       </section>
     </div>
   </main>
-  <dialog aria-labelledby="title">
+  <dialog id="preview" aria-labelledby="title">
     <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
     <div id="viewer" hidden><img id="full" alt=""></div>
     <div id="publication"></div>
@@ -54,9 +55,40 @@
       </footer>
     </div>
   </dialog>
+  <dialog id="talk" aria-label="Talk to Ars1027">
+    <section id="scene">
+      <div id="plate"></div>
+      <div id="actor"></div>
+      <div id="right">
+        <div id="mast">
+          <div id="brand">Ars1027</div>
+          <button id="close-talk" aria-label="Close"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.7" d="M4 4l16 16M4 20L20 4"/></svg></button>
+        </div>
+        <div id="options"></div>
+      </div>
+      <div id="dialogue">
+        <div id="name"><img src="talk/bubble.svg" alt="">Ars1027<small></small></div>
+        <button id="line" autofocus></button>
+        <div id="toolbar">
+          <button id="back"></button>
+          <button id="history"></button>
+          <button id="lang"></button>
+          <div class="spacer"></div>
+          <button id="sky" hidden>???</button>
+          <button id="skip">▼</button>
+        </div>
+      </div>
+    </section>
+    <dialog id="log" aria-labelledby="log-title">
+      <header><strong id="log-title"></strong><button>×</button></header>
+      <article></article>
+    </dialog>
+  </dialog>
   <script src="content.js"></script>
   <script src="gallery/index.js"></script>
   <script src="main.js"></script>
+  <script src="talk/story.js"></script>
+  <script src="talk/scene.js"></script>
 </body>
 </html>
 

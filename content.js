@@ -3,7 +3,8 @@ const site = {
   links: [
     {title:'Bilibili', icon:'bilibili.svg', url:'https://space.bilibili.com/174516277'},
     {title:'GitHub', icon:'github.svg', url:'https://github.com/Ars1027'},
-    {title:'Music', icon:'neteasecloudmusic.svg', url:'music/index.html'}
+    {title:'Music', icon:'neteasecloudmusic.svg', url:'music/index.html'},
+    {title:'Talk', icon:'talk/bubble.svg'}
   ],
   essay: [
     {

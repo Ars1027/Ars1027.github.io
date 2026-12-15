@@ -1,7 +1,7 @@
 const viewport = document.querySelector('main')
 const paper = document.querySelector('canvas')
 const world = document.querySelector('#world')
-const dialog = document.querySelector('dialog')
+const dialog = document.querySelector('#preview')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const clamp = (x, low, high) => Math.max(low, Math.min(x, high))
 const random = (lo, hi) => lo + Math.random() * (hi - lo)
@@ -35,7 +35,7 @@ const camera = {x:0,y:0,tx:0,ty:0}
 const eyes = [...document.querySelectorAll('#portrait .eye')]
 let drag, pointer, frame = 0, zoom = 1
 
-function updateEyes() {
+function updateEyes(scale = 1) {
   if (!eyes.length) return
   if (!pointer || reduced.matches) {
     for (const eye of eyes) eye.style.transform = ''
@@ -43,7 +43,7 @@ function updateEyes() {
   }
   const nx = innerWidth ? clamp((pointer.x - (innerWidth/2 + camera.x*zoom)) / (innerWidth/2), -1, 1) : 0
   const ny = innerHeight ? clamp((pointer.y - (innerHeight/2 + camera.y*zoom)) / (innerHeight/2), -1, 1) : 0
-  const transform = 'translate(' + (nx*2.5).toFixed(2) + 'px,' + (ny*1.8).toFixed(2) + 'px)'
+  const transform = 'translate(' + (nx*2.5*scale).toFixed(2) + 'px,' + (ny*1.8*scale).toFixed(2) + 'px)'
   for (const eye of eyes) eye.style.transform = transform
 }
 
@@ -163,7 +163,7 @@ dialog.onclick = e => {
 
 function addCard(entry,type) {
   const [width,height,angle] = dimensions[type]
-  const direct = type === 'web' || type === 'link'
+  const direct = type === 'web' || (type === 'link' && entry.url)
   const el = document.createElement(direct ? 'a' : 'button')
   el.className = 'tile '+type
   el.setAttribute('aria-label',entry.title || 'View artwork '+(site.gallery.indexOf(entry)+1))
@@ -177,7 +177,7 @@ function addCard(entry,type) {
     el.draggable = false
   } else {
     el.setAttribute('aria-haspopup','dialog')
-    el.onclick = () => preview(entry,type==='essay')
+    el.onclick = type === 'link' ? () => openTalk() : () => preview(entry,type==='essay')
   }
   const card = {type,el,width,height,w:width,h:height,scale:1,hot:false}
   if (type === 'link') {
@@ -198,7 +198,7 @@ function addCard(entry,type) {
   el.onpointerenter = e => { if (!drag && e.pointerType !== 'touch') focus(true) }
   el.onpointerleave = () => focus(false)
   el.onfocus = () => {
-    if (el.matches(':focus-visible')) {
+    if (!viewport.classList.contains('talking') && el.matches(':focus-visible')) {
       camera.tx = -card.x
       camera.ty = -card.y
       focus(true)
@@ -310,7 +310,7 @@ function draw() {
   world.style.transform = shift+' scale('+zoom+')'
   paper.style.transform = shift
   viewport.style.backgroundPosition = (innerWidth/2+x-6)+'px '+(innerHeight/2+y-6)+'px'
-  updateEyes()
+  if (!viewport.classList.contains('talking')) updateEyes()
   if (moving) requestDraw()
 }
 function stopFollowing() {
@@ -331,7 +331,7 @@ window.onresize = () => {
   }
 }
 window.onkeydown = e => {
-  if (e.key==='Escape' && !dialog.open) center()
+  if (e.key==='Escape' && !document.querySelector('dialog[open]')) center()
 }
 viewport.ondblclick = e => { if (!e.target.closest('button,a')) center() }
 viewport.onpointerdown = e => {
@@ -368,7 +368,7 @@ function fitsScreen({x,y}) {
 }
 
 function placeLink(card) {
-  // On phones, reserve enough space along the two available edges for all three links.
+  // On phones, reserve enough space along the two available edges for all links.
   const portrait = innerWidth/(2*zoom) < 295
   const landscape = innerHeight/(2*zoom) < 250
   if (portrait || landscape) {

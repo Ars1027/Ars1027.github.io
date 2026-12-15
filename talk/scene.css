@@ -1,0 +1,83 @@
+.talking #world{opacity:0;transition:opacity .23s}
+#talk{
+  position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:transparent;overflow:auto;
+  font:17px Dot,"Microsoft YaHei",monospace;overscroll-behavior:contain
+}
+#talk[open]{display:flex;align-items:safe center;justify-content:center}
+#talk::backdrop{background:transparent}
+:where(#talk) button,:where(#talk) a{border:0;color:inherit;text-decoration:none;font:inherit;background:white;cursor:pointer;padding:0}
+#talk [hidden]{display:none!important}
+#talk :focus-visible{outline:2px dashed #888;outline-offset:2px}
+#talk #line:focus{box-shadow:none}
+#talk #line:focus-visible{outline:1px dotted #888}
+#talk:before{content:"";position:fixed;inset:0;background:white;opacity:var(--light,0);transition:opacity .65s}
+#scene{width:min(790px,89vw,115dvh);position:relative;display:grid;grid-template-columns:45% 55%;container-type:inline-size;isolation:isolate}
+#plate{transform-origin:0 0;position:absolute;inset:10% 0 10%;background:black;z-index:-1;border:4px solid white;outline:4px solid black}
+#actor{width:100%;aspect-ratio:189/236;align-self:end;position:relative;margin-bottom:-2cqw;pointer-events:none;transform-origin:0 0;
+  filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white)}
+#actor img{position:absolute;inset:0;width:100%;height:100%}
+#right{align-self:end;margin-bottom:3.5cqw;display:grid;justify-items:end;margin-right:1.3cqw;z-index:1}
+#mast{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:3.3cqw}
+#brand{font:900 8.9cqw/.89 Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 -3px white,3px 0 white,-3px 0 white,0 3px white;transform:translateY(-1cqw)}
+#close-talk{border:3px solid white;background:black;color:white;height:5.6cqw;width:5.6cqw;min-width:36px;min-height:36px;display:grid;place-items:center;margin-right:1.7cqw;box-shadow:0 0 0 3px black}
+#close-talk svg{width:65%}
+#close-talk:hover{background:white;color:black}
+#options{width:100%;min-height:28.35cqw;align-content:center;display:grid;gap:1.05cqw;justify-items:end}
+#options button,#options a{display:flex;align-items:center;justify-content:flex-start;gap:1.9cqw;width:95%;height:6.3cqw;border-radius:5cqw 0 0 5cqw;padding-left:2.3cqw;transition:width .17s;font-weight:bold;font-size:2.48cqw;line-height:1.15;text-align:left}
+#options i{font:normal 1.85cqw Dot,monospace;border-right:1px solid #888;padding-right:1.7cqw}
+#options button:is(:hover,:focus-visible),#options a:is(:hover,:focus-visible){width:100%}
+#options :is(button,a):is(:hover,:focus-visible) i{font-size:0}
+#options :is(button,a):is(:hover,:focus-visible) i:before{content:'▶';font-size:1.9cqw}
+#dialogue{grid-column:1/-1;position:relative;z-index:3;background:white;border:4px solid black;outline:3px solid white;box-shadow:8px 8px 0 2px black;padding:3.6cqw 4cqw 1.6cqw}
+#name{position:absolute;top:0;left:3cqw;transform:translateY(-60%);background:black;color:white;border:3px solid white;outline:3px solid black;padding:.55cqw 2.5cqw;display:flex;gap:1.3cqw;align-items:center;font:bold 2.45cqw Dot,monospace}
+#name img{width:2.9cqw;filter:invert(1)}
+#line{font-size:2.45cqw;display:block;width:100%;line-height:1.55;height:4.65em;overflow:auto;text-align:left;overflow-wrap:anywhere;letter-spacing:.01em}
+#toolbar{display:flex;align-items:center;gap:1.6cqw;margin-top:1cqw;min-height:26px}
+#toolbar button{font-size:max(13px,1.85cqw);display:flex;gap:.6cqw;align-items:center;padding:2px 5px}
+#toolbar button:hover{color:white;background:black}
+#toolbar #sky{font-weight:bold;letter-spacing:.12em;outline:1px dotted black}
+#toolbar .spacer{flex:1;border-bottom:2px dotted #888;height:1px}
+#skip{font-size:2.1cqw!important;animation:blink 1.4s steps(2,end) infinite}
+#log{margin:auto;width:min(600px,90vw);border:4px solid black;box-shadow:7px 7px black;max-height:76dvh;padding:0 24px 20px}
+#log::backdrop{background:#000a}
+#log header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;background:white;border-bottom:2px solid;position:sticky;top:0}
+#log button{width:34px;height:34px;background:black;color:white}
+#log p{line-height:1.6;margin:12px 0}
+#log .question{background:black;color:white;width:fit-content;margin-left:auto;padding:4px 12px}
+#log small{font-weight:bold;display:block}
+#skip:disabled{color:#aaa;animation:none;cursor:default}
+#talk #line{user-select:text;display:flex;align-items:flex-start}
+#name small{font-weight:normal;white-space:nowrap}
+@keyframes blink{50%{opacity:.3}}
+@media (max-aspect-ratio: 9/10){
+ #scene{width:min(91vw,49dvh);min-width:min(91vw,292px);grid-template-columns:100%;margin:14px 0}
+ #plate{inset:9% 0 9%}
+ #actor{width:55%;margin:0 0 -4cqw 2cqw}
+ #right{margin:0 2.6cqw 8cqw;justify-self:stretch}
+ #mast{position:absolute;top:5cqw;right:0;width:51%;flex-direction:column;align-items:end;gap:5cqw}
+ #mast:after{content:'What do u want?';position:absolute;right:5cqw;top:35cqw;border:.78cqw solid white;border-radius:9cqw;color:white;font:bold 4cqw Dot,monospace;padding:1cqw 3cqw;white-space:nowrap}
+ #brand{font-size:12cqw;padding-right:3cqw}
+ #close-talk{margin-right:6cqw}
+ #options{gap:1.6cqw;min-height:calc(4 * max(11cqw,41px) + 4.8cqw)}
+ #options button,#options a{font-size:4.6cqw;height:max(11cqw,41px);border-radius:9cqw 0 0 9cqw;gap:4cqw;padding-left:4cqw}
+ #options i,#options :is(button,a):is(:hover,:focus-visible) i:before{font-size:3.8cqw;padding-right:3.2cqw}
+ #name{font-size:4.8cqw;gap:2cqw;padding:1cqw 4cqw}
+ #name img{width:5.4cqw}
+ #dialogue{padding:7cqw 4cqw 2cqw}
+ #line{font-size:max(15px,4.45cqw);height:7.75em}
+ #toolbar{gap:1.6cqw}
+ #toolbar button,#skip{font-size:3.8cqw!important;min-height:32px}
+}
+@media(max-height:500px) and (min-aspect-ratio:9/10){
+  #scene{width:min(94vw,118dvh);min-width:min(92vw,410px);margin:10px 0}
+  #options button,#options a{font-size:2.9cqw}
+  #dialogue{padding:2.8cqw 3.5cqw 1cqw}
+  #line{font-size:max(12px,2.6cqw);line-height:1.35;height:4.05em}
+}
+@media(max-height:600px) and (max-aspect-ratio:9/10){
+  #actor{width:48%;margin-bottom:-2cqw}
+  #right{margin-bottom:6cqw}
+  #line{line-height:1.35;height:6.75em}
+}
+@media(prefers-reduced-motion:reduce){#talk *,#talk:before{transition:none!important;animation:none!important}}
