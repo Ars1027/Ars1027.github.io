@@ -37,6 +37,8 @@
               // On touch screens, present the same layers as one canvas until a mouse is used.
               if (matchMedia('(pointer: coarse)').matches && layers.every(img => img.naturalWidth)) {
                 const still = document.createElement('canvas')
+                // Keep layout independent of the bitmap size and any cached canvas rules.
+                still.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'
                 still.width = base.naturalWidth
                 still.height = base.naturalHeight
                 still.role = 'img'
