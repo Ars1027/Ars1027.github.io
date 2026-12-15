@@ -5,12 +5,27 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-API = 'https://ars1027.goatcounter.com/api/v0/stats/hits'
+API = 'https://ars1027.goatcounter.com/api/v0/'
 BOARD = 'https://ars1027.github.io/readme-traffic.svg'
 ZONE = timezone(timedelta(hours=8))
 DAYS = 30
+
+
+def read_api(token, path, params=()):
+    url = API + path + ('?' + urlencode(params) if params else '')
+    req = Request(url, headers={
+        'Authorization': 'Bearer ' + token.strip(), 'Content-Type': 'application/json',
+        'User-Agent': 'Ars1027-README/1.0',
+    })
+    try:
+        with urlopen(req, timeout=12) as response:
+            return json.load(response)
+    except HTTPError as error:
+        print(f'GoatCounter {path}: HTTP {error.code} ({error.headers.get_content_type()})')
+        raise
 
 
 def fetch(token, first):
@@ -18,12 +33,18 @@ def fetch(token, first):
     rows = []
     seen = set()
     while True:
-        req = Request(API + '?' + urlencode(params), headers={
-            'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json',
-            'User-Agent': 'Ars1027-README/1.0',
-        })
-        with urlopen(req, timeout=12) as response:
-            data = json.load(response)
+        try:
+            data = read_api(token, 'stats/hits', params)
+        except HTTPError as error:
+            if error.code != 404 or rows:
+                raise
+            # Never infer an empty dashboard just from an HTTP error.
+            read_api(token, 'me')
+            print('GoatCounter token verified.')
+            totals = read_api(token, 'stats/total', params[:1])
+            if totals['total'] == 0:
+                return []
+            raise
         batch = data['hits'] or []
         ids = {int(row['path_id']) for row in batch}
         if ids & seen or (data.get('more') and not ids):
